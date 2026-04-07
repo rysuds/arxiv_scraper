@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drug Discovery on arXiv: Latest Findings</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      color: #999;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #fff;
+  }
+
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 85vh;
+    padding: 3cm 0;
+  }
+
+  .cover h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 28pt;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+  }
+
+  .cover .subtitle {
+    font-size: 13pt;
+    color: #666;
+    margin-bottom: 2em;
+  }
+
+  .cover .meta {
+    font-size: 10pt;
+    color: #888;
+    border-top: 2px solid #e0e0e0;
+    padding-top: 1em;
+  }
+
+  .cover .meta span {
+    display: block;
+    margin-bottom: 0.3em;
+  }
+
+  .overview {
+    margin-bottom: 2em;
+    padding: 1.2em 1.5em;
+    background: #f8f8f5;
+    border-left: 4px solid #f54e00;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .overview h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16pt;
+    margin-bottom: 0.5em;
+    color: #111;
+  }
+
+  .overview p {
+    font-size: 10.5pt;
+    color: #333;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 2em;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e0e0e0;
+  }
+
+  .paper-entry {
+    position: relative;
+    margin-bottom: 2em;
+    padding-bottom: 1.5em;
+    border-bottom: 1px solid #f0f0f0;
+    page-break-inside: avoid;
+  }
+
+  .paper-entry::before {
+    content: '';
+    position: absolute;
+    left: -2em;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f54e00;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #f54e00;
+    z-index: 1;
+  }
+
+  .paper-date {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #f54e00;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3em;
+  }
+
+  .paper-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13pt;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 0.2em;
+    line-height: 1.3;
+  }
+
+  .paper-authors {
+    font-size: 9pt;
+    color: #777;
+    margin-bottom: 0.6em;
+    font-style: italic;
+  }
+
+  .paper-doi {
+    font-size: 8pt;
+    color: #aaa;
+    margin-bottom: 0.5em;
+  }
+
+  .paper-doi a {
+    color: #f54e00;
+    text-decoration: none;
+  }
+
+  .paper-link {
+    font-size: 8pt;
+    color: #aaa;
+    margin-bottom: 0.5em;
+  }
+
+  .paper-link a {
+    color: #f54e00;
+    text-decoration: none;
+  }
+
+  .paper-summary {
+    font-size: 10pt;
+    color: #333;
+    line-height: 1.65;
+  }
+
+  .paper-summary strong {
+    color: #111;
+  }
+
+  .key-findings {
+    margin-top: 0.5em;
+    padding-left: 1.2em;
+  }
+
+  .key-findings li {
+    font-size: 9.5pt;
+    color: #444;
+    margin-bottom: 0.25em;
+  }
+
+  .section-divider {
+    text-align: center;
+    margin: 2em 0;
+    color: #ccc;
+    font-size: 14pt;
+    letter-spacing: 0.5em;
+  }
+
+  .date-group-header {
+    font-family: 'Source Serif 4', serif;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #111;
+    margin: 1.5em 0 1em;
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid #1a1a1a;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 2em;
+    margin-bottom: 1.5em;
+    padding: 0.8em 1.2em;
+    background: #fafafa;
+    border-radius: 4px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #f54e00;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 8pt;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Drug Discovery on arXiv: Latest Findings</h1>
+  <div class="subtitle">Arxiv Literature Review — Oct 2025 – Apr 2026</div>
+  <div class="meta">
+    <span><strong>Period:</strong> Oct 2025 – Apr 2026</span>
+    <span><strong>Papers reviewed:</strong> 10</span>
+    <span><strong>Generated:</strong> April 07, 2026</span>
+  </div>
+</div>
+
+
+<div class="overview">
+  <h2>Executive Summary</h2>
+  <p>Recent drug-discovery work on arXiv is converging around three themes: controllable generative chemistry, autonomous agentic workflows, and more realistic deployment constraints such as synthesis feasibility and governance. Diffusion-based models are becoming more target-aware through pharmacophore and activity guidance, while unified multitask platforms are reducing fragmentation between design and synthesis stages. At the same time, 2026 papers push autonomy forward with lab-validated agents and governed LLM orchestration, signaling a shift from proof-of-concept models to operational pipelines. Emerging integrations with high-fidelity simulation and quantum-ML workflows suggest the field is also preparing for harder chemistry regimes that require both speed and physical accuracy.</p>
+</div>
+
+
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-value">10</span>
+    <span class="stat-label">Papers</span>
+  </div>
+  
+  <div class="stat">
+    <span class="stat-value">320</span>
+    <span class="stat-label">Day Span</span>
+  </div>
+  
+  
+</div>
+
+<div class="timeline">
+
+  <div class="date-group-header">March 2026</div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-31</div>
+    <div class="paper-title">Latent-Y: A Lab-Validated Autonomous Agent for De Novo Drug Design</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.29727">https://arxiv.org/abs/2603.29727</a></div>
+    
+    <div class="paper-summary">Latent-Y advances autonomous discovery by connecting language-guided planning with experimentally grounded molecule generation workflows. The key novelty is that it moves beyond in-silico benchmarking by reporting lab validation as part of the loop, which improves confidence in practical deployment.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Uses an autonomous agent to run end-to-end design campaigns from high-level goals.</li>
+      
+      <li>Emphasizes wet-lab validation rather than simulation-only outcomes.</li>
+      
+      <li>Suggests that autonomous campaign execution is becoming operationally feasible.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-22</div>
+    <div class="paper-title">The Convergence Frontier: Integrating Machine Learning and High Performance Quantum Computing for Next-Generation Drug Discovery</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.17790v2">https://arxiv.org/abs/2603.17790v2</a></div>
+    
+    <div class="paper-summary">This paper argues that combining machine learning with high-performance quantum computing can unlock higher-fidelity molecular simulations in discovery pipelines. Its core contribution is a systems-level view of where hybrid QPU/GPU computation can complement ML surrogates for chemistry tasks that are hard for classical approximations.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Frames quantum-ML convergence as a route to better chemical accuracy.</li>
+      
+      <li>Identifies bottlenecks in current classical computational chemistry workflows.</li>
+      
+      <li>Highlights near-term hybrid architectures for practical use cases.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-19</div>
+    <div class="paper-title">Empowering Chemical Structures with Biological Insights for Scalable Phenotypic Virtual Screening</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.15006">https://arxiv.org/abs/2603.15006</a></div>
+    
+    <div class="paper-summary">This work improves phenotypic virtual screening by blending molecular structure signals with biological context, rather than relying on chemistry alone. The approach is positioned to increase hit quality and mechanism-related interpretability in broader screening campaigns.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Integrates biological priors with chemical representations for screening.</li>
+      
+      <li>Targets improved mechanism-of-action inference and hit enrichment.</li>
+      
+      <li>Supports scalable phenotypic workflows where target labels are sparse.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-05</div>
+    <div class="paper-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.03655v1">https://arxiv.org/abs/2603.03655v1</a></div>
+    
+    <div class="paper-summary">Mozi focuses on trustworthy orchestration for LLM-based discovery agents by introducing governance controls, stage boundaries, and oversight hooks. The main contribution is showing how reliability constraints can be built into autonomous pipelines without removing the productivity gains of agentic workflows.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Introduces policy-governed multi-agent orchestration for discovery tasks.</li>
+      
+      <li>Adds human-in-the-loop checkpoints for high-stakes decision steps.</li>
+      
+      <li>Aims to reduce compounding errors in long-horizon autonomous pipelines.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-05</div>
+    <div class="paper-title">MMAI Gym for Science: Training Liquid Foundation Models for Drug Discovery</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.03517">https://arxiv.org/abs/2603.03517</a></div>
+    
+    <div class="paper-summary">MMAI Gym presents a domain-focused training environment for foundation models tuned to drug-discovery workloads. Instead of depending solely on broad general models, it emphasizes specialized training for molecular optimization, ADMET, and synthesis-related tasks.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Builds a task suite tailored to practical discovery problems.</li>
+      
+      <li>Supports training of compact, domain-optimized foundation models.</li>
+      
+      <li>Demonstrates broad task coverage across generation and prediction.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2026-03-01</div>
+    <div class="paper-title">Designing the Haystack: Programmable Chemical Space for Generative Molecular Discovery</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2603.00614">https://arxiv.org/abs/2603.00614</a></div>
+    
+    <div class="paper-summary">This paper introduces programmable chemical-space construction so teams can shape the search space before generative sampling. The contribution is increased controllability, which can improve both efficiency and relevance of generated candidates across many targets.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Treats chemical-space design as a first-class optimization problem.</li>
+      
+      <li>Enables property-aware and target-aware sampling strategies.</li>
+      
+      <li>Improves steering and interpretability in generative discovery.</li>
+      
+    </ul>
+    
+  </div>
+  
+
+  <div class="date-group-header">December 2025</div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2025-12-22</div>
+    <div class="paper-title">ReACT-Drug: Reaction-Template Guided Reinforcement Learning for de novo Drug Design</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2512.20958">https://arxiv.org/abs/2512.20958</a></div>
+    
+    <div class="paper-summary">ReACT-Drug integrates reaction templates with reinforcement learning to bias generation toward synthetically plausible candidates. The novelty is bringing synthesis-awareness directly into optimization, which can shrink the gap between generated ideas and molecules that can be made in practice.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Injects reaction-template constraints into RL-based molecular optimization.</li>
+      
+      <li>Improves synthetic feasibility of generated candidates.</li>
+      
+      <li>Bridges ideation and downstream chemistry execution.</li>
+      
+    </ul>
+    
+  </div>
+  
+
+  <div class="date-group-header">August 2025</div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2025-08-03</div>
+    <div class="paper-title">BSL: A Unified and Generalizable Multitask Learning Platform for Virtual Drug Discovery from Design to Synthesis</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2508.01195">https://arxiv.org/abs/2508.01195</a></div>
+    
+    <div class="paper-summary">BSL unifies multiple discovery tasks in one multitask platform that spans design-to-synthesis steps. Its key contribution is reducing fragmentation across toolchains by sharing representations and training objectives across diverse virtual discovery workflows.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Combines multiple virtual-discovery tasks under one framework.</li>
+      
+      <li>Prioritizes transfer and generalization across tasks and data regimes.</li>
+      
+      <li>Positions integrated pipelines as an alternative to siloed model stacks.</li>
+      
+    </ul>
+    
+  </div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2025-08-11</div>
+    <div class="paper-title">ActivityDiff: A diffusion model with Positive and Negative Activity Guidance for De Novo Drug Design</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2508.06364">https://arxiv.org/abs/2508.06364</a></div>
+    
+    <div class="paper-summary">ActivityDiff extends diffusion-based molecular generation with both positive and negative activity guidance signals, enabling richer control over desired and undesired interactions. This is significant for balancing potency with safety by explicitly modeling off-target concerns during generation.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Introduces dual guidance to encode target and anti-target preferences.</li>
+      
+      <li>Supports multi-objective optimization in de novo generation.</li>
+      
+      <li>Improves control of off-target liabilities during candidate design.</li>
+      
+    </ul>
+    
+  </div>
+  
+
+  <div class="date-group-header">May 2025</div>
+  
+  <div class="paper-entry">
+    <div class="paper-date">2025-05-15</div>
+    <div class="paper-title">Pharmacophore-Conditioned Diffusion Model for Ligand-Based De Novo Drug Design</div>
+    
+    
+    
+    <div class="paper-link"><a href="https://arxiv.org/abs/2505.10545">https://arxiv.org/abs/2505.10545</a></div>
+    
+    <div class="paper-summary">This diffusion model conditions generation on pharmacophore features to better align 3D molecular proposals with desired interaction patterns. The practical value is stronger ligand generation when protein structures are incomplete or unavailable.</div>
+    
+    <ul class="key-findings">
+      
+      <li>Uses pharmacophore conditioning for structure-aware 3D generation.</li>
+      
+      <li>Improves control over functional interaction motifs in generated ligands.</li>
+      
+      <li>Supports ligand-based design settings with limited structural biology data.</li>
+      
+    </ul>
+    
+  </div>
+  
+
+</div>
+
+</body>
+</html>

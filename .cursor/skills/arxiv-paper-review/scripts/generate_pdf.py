@@ -89,6 +89,7 @@ def merge_summaries(papers: list[dict], summaries: list[dict]) -> list[dict]:
             "authors": p.get("authors", ""),
             "date": p.get("date", ""),
             "doi": p.get("doi", ""),
+            "paper_url": p.get("paper_url", ""),
             "summary": s.get("summary", p.get("abstract", "")),
             "key_findings": s.get("key_findings", []),
         })
