@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Latent-Y: A Lab-Validated Autonomous Agent for De Novo Drug Design",
+    "authors": "",
+    "date": "2026-03-31",
+    "abstract": "Latent-Y presents an autonomous agent that executes complete antibody and small-molecule design cycles from natural-language goals to candidate proposals, with laboratory validation integrated into the loop.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.29727"
+  },
+  {
+    "title": "The Convergence Frontier: Integrating Machine Learning and High Performance Quantum Computing for Next-Generation Drug Discovery",
+    "authors": "",
+    "date": "2026-03-22",
+    "abstract": "This work analyzes hybrid machine learning and high-performance quantum workflows for computational chemistry bottlenecks in drug discovery.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.17790v2"
+  },
+  {
+    "title": "Empowering Chemical Structures with Biological Insights for Scalable Phenotypic Virtual Screening",
+    "authors": "",
+    "date": "2026-03-19",
+    "abstract": "A phenotypic virtual-screening framework combines chemical structure representations with biological context to improve mechanism-of-action and hit-rate outcomes.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.15006"
+  },
+  {
+    "title": "Mozi: Governed Autonomy for Drug Discovery LLM Agents",
+    "authors": "",
+    "date": "2026-03-05",
+    "abstract": "Mozi proposes a governed multi-agent architecture for end-to-end drug discovery workflows with policy controls and human oversight checkpoints.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.03655v1"
+  },
+  {
+    "title": "MMAI Gym for Science: Training Liquid Foundation Models for Drug Discovery",
+    "authors": "",
+    "date": "2026-03-05",
+    "abstract": "MMAI Gym introduces a domain-focused foundation model training setup for molecular tasks including optimization, ADMET prediction, and retrosynthesis.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.03517"
+  },
+  {
+    "title": "Designing the Haystack: Programmable Chemical Space for Generative Molecular Discovery",
+    "authors": "",
+    "date": "2026-03-01",
+    "abstract": "This paper presents a programmable chemical-space framework that improves controllability for generative molecular discovery and target-conditioned exploration.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2603.00614"
+  },
+  {
+    "title": "Pharmacophore-Conditioned Diffusion Model for Ligand-Based De Novo Drug Design",
+    "authors": "",
+    "date": "2025-05-15",
+    "abstract": "A pharmacophore-conditioned diffusion model for 3D molecule generation improves ligand design without requiring resolved target structures.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2505.10545"
+  },
+  {
+    "title": "BSL: A Unified and Generalizable Multitask Learning Platform for Virtual Drug Discovery from Design to Synthesis",
+    "authors": "",
+    "date": "2025-08-03",
+    "abstract": "BSL unifies multiple virtual-discovery tasks from design through synthesis with a multitask learning stack and reports benchmark-leading performance.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2508.01195"
+  },
+  {
+    "title": "ActivityDiff: A diffusion model with Positive and Negative Activity Guidance for De Novo Drug Design",
+    "authors": "",
+    "date": "2025-08-11",
+    "abstract": "ActivityDiff introduces positive/negative activity guidance in diffusion generation for multi-target design and off-target risk control.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2508.06364"
+  },
+  {
+    "title": "ReACT-Drug: Reaction-Template Guided Reinforcement Learning for de novo Drug Design",
+    "authors": "",
+    "date": "2025-12-22",
+    "abstract": "ReACT-Drug combines reinforcement learning with reaction templates to improve synthetic feasibility in de novo design pipelines.",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2512.20958"
+  }
+]

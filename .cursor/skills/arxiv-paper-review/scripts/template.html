@@ -156,6 +156,17 @@
     text-decoration: none;
   }
 
+  .paper-link {
+    font-size: 8pt;
+    color: #aaa;
+    margin-bottom: 0.5em;
+  }
+
+  .paper-link a {
+    color: #f54e00;
+    text-decoration: none;
+  }
+
   .paper-summary {
     font-size: 10pt;
     color: #333;
@@ -273,6 +284,9 @@
     {% endif %}
     {% if paper.doi %}
     <div class="paper-doi"><a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a></div>
+    {% endif %}
+    {% if paper.paper_url %}
+    <div class="paper-link"><a href="{{ paper.paper_url }}">{{ paper.paper_url }}</a></div>
     {% endif %}
     <div class="paper-summary">{{ paper.summary }}</div>
     {% if paper.key_findings %}

@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Latent-Y: A Lab-Validated Autonomous Agent for De Novo Drug Design",
+    "summary": "Latent-Y advances autonomous discovery by connecting language-guided planning with experimentally grounded molecule generation workflows. The key novelty is that it moves beyond in-silico benchmarking by reporting lab validation as part of the loop, which improves confidence in practical deployment.",
+    "key_findings": [
+      "Uses an autonomous agent to run end-to-end design campaigns from high-level goals.",
+      "Emphasizes wet-lab validation rather than simulation-only outcomes.",
+      "Suggests that autonomous campaign execution is becoming operationally feasible."
+    ]
+  },
+  {
+    "title": "The Convergence Frontier: Integrating Machine Learning and High Performance Quantum Computing for Next-Generation Drug Discovery",
+    "summary": "This paper argues that combining machine learning with high-performance quantum computing can unlock higher-fidelity molecular simulations in discovery pipelines. Its core contribution is a systems-level view of where hybrid QPU/GPU computation can complement ML surrogates for chemistry tasks that are hard for classical approximations.",
+    "key_findings": [
+      "Frames quantum-ML convergence as a route to better chemical accuracy.",
+      "Identifies bottlenecks in current classical computational chemistry workflows.",
+      "Highlights near-term hybrid architectures for practical use cases."
+    ]
+  },
+  {
+    "title": "Empowering Chemical Structures with Biological Insights for Scalable Phenotypic Virtual Screening",
+    "summary": "This work improves phenotypic virtual screening by blending molecular structure signals with biological context, rather than relying on chemistry alone. The approach is positioned to increase hit quality and mechanism-related interpretability in broader screening campaigns.",
+    "key_findings": [
+      "Integrates biological priors with chemical representations for screening.",
+      "Targets improved mechanism-of-action inference and hit enrichment.",
+      "Supports scalable phenotypic workflows where target labels are sparse."
+    ]
+  },
+  {
+    "title": "Mozi: Governed Autonomy for Drug Discovery LLM Agents",
+    "summary": "Mozi focuses on trustworthy orchestration for LLM-based discovery agents by introducing governance controls, stage boundaries, and oversight hooks. The main contribution is showing how reliability constraints can be built into autonomous pipelines without removing the productivity gains of agentic workflows.",
+    "key_findings": [
+      "Introduces policy-governed multi-agent orchestration for discovery tasks.",
+      "Adds human-in-the-loop checkpoints for high-stakes decision steps.",
+      "Aims to reduce compounding errors in long-horizon autonomous pipelines."
+    ]
+  },
+  {
+    "title": "MMAI Gym for Science: Training Liquid Foundation Models for Drug Discovery",
+    "summary": "MMAI Gym presents a domain-focused training environment for foundation models tuned to drug-discovery workloads. Instead of depending solely on broad general models, it emphasizes specialized training for molecular optimization, ADMET, and synthesis-related tasks.",
+    "key_findings": [
+      "Builds a task suite tailored to practical discovery problems.",
+      "Supports training of compact, domain-optimized foundation models.",
+      "Demonstrates broad task coverage across generation and prediction."
+    ]
+  },
+  {
+    "title": "Designing the Haystack: Programmable Chemical Space for Generative Molecular Discovery",
+    "summary": "This paper introduces programmable chemical-space construction so teams can shape the search space before generative sampling. The contribution is increased controllability, which can improve both efficiency and relevance of generated candidates across many targets.",
+    "key_findings": [
+      "Treats chemical-space design as a first-class optimization problem.",
+      "Enables property-aware and target-aware sampling strategies.",
+      "Improves steering and interpretability in generative discovery."
+    ]
+  },
+  {
+    "title": "Pharmacophore-Conditioned Diffusion Model for Ligand-Based De Novo Drug Design",
+    "summary": "This diffusion model conditions generation on pharmacophore features to better align 3D molecular proposals with desired interaction patterns. The practical value is stronger ligand generation when protein structures are incomplete or unavailable.",
+    "key_findings": [
+      "Uses pharmacophore conditioning for structure-aware 3D generation.",
+      "Improves control over functional interaction motifs in generated ligands.",
+      "Supports ligand-based design settings with limited structural biology data."
+    ]
+  },
+  {
+    "title": "BSL: A Unified and Generalizable Multitask Learning Platform for Virtual Drug Discovery from Design to Synthesis",
+    "summary": "BSL unifies multiple discovery tasks in one multitask platform that spans design-to-synthesis steps. Its key contribution is reducing fragmentation across toolchains by sharing representations and training objectives across diverse virtual discovery workflows.",
+    "key_findings": [
+      "Combines multiple virtual-discovery tasks under one framework.",
+      "Prioritizes transfer and generalization across tasks and data regimes.",
+      "Positions integrated pipelines as an alternative to siloed model stacks."
+    ]
+  },
+  {
+    "title": "ActivityDiff: A diffusion model with Positive and Negative Activity Guidance for De Novo Drug Design",
+    "summary": "ActivityDiff extends diffusion-based molecular generation with both positive and negative activity guidance signals, enabling richer control over desired and undesired interactions. This is significant for balancing potency with safety by explicitly modeling off-target concerns during generation.",
+    "key_findings": [
+      "Introduces dual guidance to encode target and anti-target preferences.",
+      "Supports multi-objective optimization in de novo generation.",
+      "Improves control of off-target liabilities during candidate design."
+    ]
+  },
+  {
+    "title": "ReACT-Drug: Reaction-Template Guided Reinforcement Learning for de novo Drug Design",
+    "summary": "ReACT-Drug integrates reaction templates with reinforcement learning to bias generation toward synthetically plausible candidates. The novelty is bringing synthesis-awareness directly into optimization, which can shrink the gap between generated ideas and molecules that can be made in practice.",
+    "key_findings": [
+      "Injects reaction-template constraints into RL-based molecular optimization.",
+      "Improves synthetic feasibility of generated candidates.",
+      "Bridges ideation and downstream chemistry execution."
+    ]
+  }
+]
